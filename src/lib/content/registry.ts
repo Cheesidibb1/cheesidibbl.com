@@ -10,7 +10,6 @@ let liveServicesCache: LiveService[] | null = null;
 // Import all project files directly
 import precisiweatherProject from "../../content/projects/precisiweather/project";
 import studentsplitterProject from "../../content/projects/studentsplitter/project";
-import marketaiProject from "../../content/projects/market-ai/project";
 import steamskiesProject from "../../content/projects/steam-skies/project";
 import challengeSystemProject from "../../content/projects/challenge-system/project";
 import homelabProject from "../../content/projects/homelab/project";
@@ -24,7 +23,6 @@ type ProjectImport = { default: Project } | Project;
 const projectImports: ProjectImport[] = [
   precisiweatherProject,
   studentsplitterProject,
-  marketaiProject,
   steamskiesProject,
   challengeSystemProject,
   homelabProject,
@@ -163,11 +161,17 @@ export async function getTechnologies(): Promise<Technology[]> {
 
 // Live Services
 export async function getLiveServices(): Promise<LiveService[]> {
-  if (liveServicesCache) {
+  if (liveServicesCache && !isUptimeKumaConfigured()) {
     return liveServicesCache;
   }
 
-  // For now, return mock data. This will be replaced with real adapters later
+  if (isUptimeKumaConfigured()) {
+    const services = await getUptimeKumaServices();
+    if (services) {
+      return services;
+    }
+  }
+
   const mockServices: LiveService[] = [
     {
       id: "precisiweather",
@@ -193,6 +197,208 @@ export async function getLiveServices(): Promise<LiveService[]> {
 
   liveServicesCache = mockServices;
   return liveServicesCache;
+}
+
+type UptimeKumaMonitor = {
+  id: number;
+  name: string;
+  url?: string;
+  status?: number;
+};
+
+type UptimeKumaStatusPage = {
+  publicGroupList?: Array<{ monitorList?: UptimeKumaMonitor[] }>;
+};
+
+type UptimeKumaHeartbeat = {
+  heartbeatList?: Record<string, Array<{ status?: number; time?: string }>>;
+  uptimeList?: Record<string, number>;
+};
+
+function isUptimeKumaConfigured(): boolean {
+  return Boolean(process.env.UPTIME_KUMA_URL && (
+    process.env.UPTIME_KUMA_STATUS_PAGE || process.env.UPTIME_KUMA_API_KEY
+  ));
+}
+
+async function getUptimeKumaServices(): Promise<LiveService[] | null> {
+  const baseUrl = process.env.UPTIME_KUMA_URL?.replace(/\/$/, "");
+  const slug = process.env.UPTIME_KUMA_STATUS_PAGE;
+
+  if (!baseUrl || !slug) {
+    return null;
+  }
+
+  try {
+    if (slug) {
+      const [statusResponse, heartbeatResponse] = await Promise.all([
+        fetch(`${baseUrl}/api/status-page/${encodeURIComponent(slug)}`, {
+          next: { revalidate: 60 },
+        }),
+        fetch(`${baseUrl}/api/status-page/heartbeat/${encodeURIComponent(slug)}`, {
+          next: { revalidate: 60 },
+        }),
+      ]);
+
+      if (statusResponse.ok && heartbeatResponse.ok) {
+        return mapUptimeKumaStatusPage(
+          (await statusResponse.json()) as UptimeKumaStatusPage,
+          (await heartbeatResponse.json()) as UptimeKumaHeartbeat,
+        );
+      }
+    }
+
+    if (process.env.UPTIME_KUMA_API_KEY) {
+      return await getUptimeKumaMetrics(baseUrl);
+    }
+
+    throw new Error("Uptime Kuma status page is unavailable; configure UPTIME_KUMA_API_KEY for metrics access");
+  } catch (error) {
+    console.error("Unable to load Uptime Kuma status:", error);
+    return null;
+  }
+}
+
+async function getUptimeKumaMetrics(baseUrl: string): Promise<LiveService[]> {
+  const response = await fetch(`${baseUrl}/metrics`, {
+    headers: getUptimeKumaHeaders(),
+    next: { revalidate: 60 },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Uptime Kuma metrics returned ${response.status}`);
+  }
+
+  const metrics = await response.text();
+  const projects = await getProjects();
+  const projectsByMonitorId = new Map(
+    projects
+      .filter(project => project.uptimeMonitorId)
+      .map(project => [String(project.uptimeMonitorId), project]),
+  );
+  const monitors = new Map<string, {
+    name?: string;
+    url?: string;
+    status?: number;
+    uptime?: number;
+  }>();
+
+  for (const line of metrics.split("\n")) {
+    const statusMatch = line.match(/^monitor_status\{([^}]*)\}\s+([\d.-]+)/);
+    const uptimeMatch = line.match(/^monitor_uptime_ratio\{([^}]*)\}\s+([\d.-]+)/);
+    const match = statusMatch ?? uptimeMatch;
+
+    if (!match) continue;
+
+    const labels = parsePrometheusLabels(match[1]);
+    const monitorId = labels.monitor_id;
+    if (!monitorId) continue;
+
+    const monitor = monitors.get(monitorId) ?? {};
+    monitor.name = labels.monitor_name ?? monitor.name;
+    monitor.url = labels.monitor_url ?? monitor.url;
+
+    if (statusMatch) {
+      monitor.status = Number(statusMatch[2]);
+    }
+
+    if (uptimeMatch && labels.window === "30d") {
+      monitor.uptime = Number(uptimeMatch[2]);
+    }
+
+    monitors.set(monitorId, monitor);
+  }
+
+  return Array.from(monitors, ([id, monitor]) => {
+    const project = projectsByMonitorId.get(id);
+    return {
+      id,
+      name: project?.title ?? monitor.name ?? `Monitor ${id}`,
+      status: getLiveServiceStatus(monitor.status),
+      url: monitor.url,
+      projectSlug: project?.slug,
+      uptime: getUptimePercentage(monitor.uptime),
+      lastChecked: new Date().toISOString(),
+    };
+  });
+}
+
+function parsePrometheusLabels(input: string): Record<string, string> {
+  const labels: Record<string, string> = {};
+  const labelPattern = /([a-zA-Z_][a-zA-Z0-9_]*)="((?:\\.|[^"\\])*)"/g;
+  let match: RegExpExecArray | null;
+
+  while ((match = labelPattern.exec(input)) !== null) {
+    labels[match[1]] = match[2].replace(/\\"/g, '"').replace(/\\\\/g, "\\");
+  }
+
+  return labels;
+}
+
+async function mapUptimeKumaStatusPage(statusPage: UptimeKumaStatusPage, heartbeat: UptimeKumaHeartbeat): Promise<LiveService[]> {
+    const heartbeatList = heartbeat.heartbeatList ?? {};
+    const uptimeList = heartbeat.uptimeList ?? {};
+    const monitors = (statusPage.publicGroupList ?? []).flatMap(group => group.monitorList ?? []);
+    const projects = await getProjects();
+    const projectsByMonitorId = new Map(
+      projects
+        .filter(project => project.uptimeMonitorId)
+        .map(project => [String(project.uptimeMonitorId), project]),
+    );
+    const checkedAt = new Date().toISOString();
+
+    const services = monitors.map(monitor => {
+      const monitorHeartbeats = heartbeatList[String(monitor.id)] ?? [];
+      const latestHeartbeat = monitorHeartbeats[monitorHeartbeats.length - 1];
+      const project = projectsByMonitorId.get(String(monitor.id));
+
+      return {
+        id: String(monitor.id),
+        name: project?.title ?? monitor.name,
+        status: getLiveServiceStatus(latestHeartbeat?.status ?? monitor.status),
+        url: monitor.url,
+        projectSlug: project?.slug,
+        uptime: getUptimePercentage(uptimeList[String(monitor.id)]),
+        lastChecked: checkedAt,
+      };
+    });
+
+    const serviceIds = new Set(services.map(service => service.id));
+    const unlistedProjectServices = projects
+      .filter(project => project.uptimeMonitorId && !serviceIds.has(String(project.uptimeMonitorId)))
+      .map(project => ({
+        id: String(project.uptimeMonitorId),
+        name: project.title,
+        status: "unknown" as const,
+        projectSlug: project.slug,
+        lastChecked: checkedAt,
+        description: "Monitor is configured but not listed on the public Uptime Kuma status page.",
+      }));
+
+  return [...services, ...unlistedProjectServices];
+}
+
+function getUptimeKumaHeaders(): HeadersInit {
+  const apiKey = process.env.UPTIME_KUMA_API_KEY;
+  return apiKey
+    ? { Authorization: `Basic ${Buffer.from(`:${apiKey}`).toString("base64")}` }
+    : {};
+}
+
+function getLiveServiceStatus(status: number | undefined): LiveService["status"] {
+  if (status === 1) return "online";
+  if (status === 0) return "offline";
+  if (status === 2) return "degraded";
+  return "unknown";
+}
+
+function getUptimePercentage(uptime: number | undefined): number | undefined {
+  if (typeof uptime !== "number" || !Number.isFinite(uptime)) {
+    return undefined;
+  }
+
+  const percentage = uptime <= 1 ? uptime * 100 : uptime;
+  return Math.max(0, Math.min(100, percentage));
 }
 
 export async function getLiveService(id: string): Promise<LiveService | undefined> {

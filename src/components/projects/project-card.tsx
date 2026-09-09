@@ -2,13 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { Project } from "@/types/content";
+import { LiveService } from "@/types/content";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
+  liveService?: LiveService;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, liveService }: ProjectCardProps) {
   const router = useRouter();
 
   return (
@@ -41,6 +43,18 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <p className="text-zinc-400 text-sm mb-4 line-clamp-2">
         {project.shortDescription}
       </p>
+
+      {liveService && (
+        <div className="mb-4 flex items-center justify-between rounded border border-zinc-700 bg-zinc-950 px-3 py-2">
+          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-zinc-300">
+            <span className={`h-2 w-2 rounded-full ${liveService.status === "online" ? "bg-green-500" : liveService.status === "offline" ? "bg-red-500" : "bg-yellow-500"}`} />
+            {liveService.status}
+          </div>
+          {typeof liveService.uptime === "number" && (
+            <span className="text-sm font-semibold text-white">{liveService.uptime.toFixed(2)}%</span>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-2 mb-4">
         {project.technologies.slice(0, 3).map((tech) => (

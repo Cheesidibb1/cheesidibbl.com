@@ -48,6 +48,7 @@ const project: Project = {
   featured: false,
   technologies: ["React", "TypeScript", "Node.js"],
   tags: ["web", "frontend"],
+  uptimeMonitorId: 2,
   links: {
     github: "https://github.com/username/repo",
     demo: "https://demo-url.com",
@@ -142,6 +143,7 @@ Note: This manual step is a temporary limitation. Future versions will use dynam
 
 - `featured` - Whether to feature on homepage
 - `tags` - Additional tags for filtering
+- `uptimeMonitorId` - Uptime Kuma monitor ID, taken from a dashboard URL such as `/dashboard/2`
 - `links` - External links (github, demo, website, documentation)
 - `images` - Image paths
 - `milestones` - Project timeline

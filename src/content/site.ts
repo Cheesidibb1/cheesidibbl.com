@@ -19,13 +19,13 @@ const siteSchema = z.object({
 });
 
 const siteConfig = siteSchema.parse({
-  name: "CHEESIDIBBL",
+  name: "Cheesidibbl",
   description: "Explore a digital world containing everything I have built.",
   url: "https://cheesidibbl.com",
   author: {
-    name: "CHEESIDIBBL",
+    name: "Cheesidibbl",
     email: "hello@cheesidibbl.com",
-    github: "https://github.com/cheesidibbl",
+    github: "https://github.com/cheesidibb1",
   },
   navigation: [
     {

@@ -4,6 +4,8 @@ import { getProject, getProjects } from "@/lib/content/registry";
 import ProjectDetail from "@/components/projects/project-detail";
 import siteConfig from "@/content/site";
 
+export const revalidate = 60;
+
 export async function generateStaticParams() {
   const projects = await getProjects();
   return projects.map((project) => ({

@@ -15,6 +15,11 @@ function question(query: string): Promise<string> {
   });
 }
 
+function getUptimeMonitorId(url: string): number | undefined {
+  const match = url.match(/\/dashboard\/(\d+)(?:[/?#]|$)/);
+  return match ? Number(match[1]) : undefined;
+}
+
 async function main() {
   console.log("\n🚀 Creating a new project\n");
 
@@ -42,6 +47,10 @@ async function main() {
   const documentation = await question(
     "Documentation URL (optional, press Enter to skip): "
   );
+  const uptimeUrl = await question(
+    "Uptime Kuma dashboard URL (optional, e.g., http://192.168.0.25:3001/dashboard/2): "
+  );
+  const uptimeMonitorId = getUptimeMonitorId(uptimeUrl);
   
   const featuredInput = await question("Featured? (y/n, default n): ");
   const featured = featuredInput.toLowerCase() === "y";
@@ -70,7 +79,7 @@ const project: Project = {
   year: ${parseInt(year) || new Date().getFullYear()},
   featured: ${featured},
   technologies: [${technologies.split(",").map((t) => `"${t.trim()}"`).join(", ")}],
-  tags: [],${github ? `\n  links: {\n    github: "${github}",${demo ? `\n    demo: "${demo}",` : ""}${website ? `\n    website: "${website}",` : ""}${documentation ? `\n    documentation: "${documentation}",` : ""}\n  },` : ""}
+  tags: [],${uptimeMonitorId ? `\n  uptimeMonitorId: ${uptimeMonitorId},` : ""}${github ? `\n  links: {\n    github: "${github}",${demo ? `\n    demo: "${demo}",` : ""}${website ? `\n    website: "${website}",` : ""}${documentation ? `\n    documentation: "${documentation}",` : ""}\n  },` : ""}
   images: {
     thumbnail: "/images/projects/${slug}/thumbnail.png",
   },
@@ -113,6 +122,7 @@ ${github ? `- GitHub: ${github}` : ""}
 ${demo ? `- Demo: ${demo}` : ""}
 ${website ? `- Website: ${website}` : ""}
 ${documentation ? `- Documentation: ${documentation}` : ""}
+${uptimeMonitorId ? `- Uptime Kuma: ${uptimeUrl}` : ""}
 
 ## Images
 

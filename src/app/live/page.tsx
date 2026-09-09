@@ -1,12 +1,14 @@
 import { Suspense } from "react";
 import { getLiveServices } from "@/lib/content/registry";
 
+export const revalidate = 60;
+
 export default function LivePage() {
   return (
     <div className="min-h-screen bg-black text-white pt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h1 className="text-4xl font-bold mb-2">Live Status</h1>
-        <p className="text-zinc-400 mb-8">Real-time status of public projects and services.</p>
+        <p className="text-zinc-400 mb-8">Real-time status of projects and services.</p>
         
         <Suspense fallback={<div>Loading status...</div>}>
           <LiveContent />
@@ -36,6 +38,15 @@ async function LiveContent() {
             <StatusBadge status={service.status} />
           </div>
 
+          {service.projectSlug && (
+            <a
+              href={`/projects/${service.projectSlug}`}
+              className="inline-flex items-center gap-2 text-sm text-zinc-300 hover:text-white transition-colors"
+            >
+              View Project →
+            </a>
+          )}
+
           {service.url && (
             <a
               href={service.url}
@@ -47,8 +58,15 @@ async function LiveContent() {
             </a>
           )}
 
+          {typeof service.uptime === "number" && (
+            <div className="mt-4 border-t border-zinc-800 pt-4">
+              <div className="text-xs uppercase tracking-wider text-zinc-500">Uptime</div>
+              <div className="text-3xl font-bold text-white">{service.uptime.toFixed(2)}%</div>
+            </div>
+          )}
+
           {service.lastChecked && (
-            <div className="mt-4 text-xs text-zinc-500">
+            <div className="mt-2 text-xs text-zinc-500">
               Last checked: {new Date(service.lastChecked).toLocaleString()}
             </div>
           )}

@@ -1,6 +1,8 @@
 import { Suspense } from "react";
-import { getProjects } from "@/lib/content/registry";
+import { getLiveServices, getProjects } from "@/lib/content/registry";
 import ProjectGrid from "@/components/projects/project-grid";
+
+export const revalidate = 60;
 
 export default function ProjectsPage() {
   return (
@@ -18,7 +20,7 @@ export default function ProjectsPage() {
 }
 
 async function ProjectsContent() {
-  const projects = await getProjects();
+  const [projects, liveServices] = await Promise.all([getProjects(), getLiveServices()]);
 
-  return <ProjectGrid projects={projects} />;
+  return <ProjectGrid projects={projects} liveServices={liveServices} />;
 }

@@ -5,15 +5,16 @@ const project: Project = {
   slug: "steam-skies",
   title: "Steam Skies",
   shortDescription: "Minecraft server and custom modpack",
-  description: "[PLACEHOLDER: Describe the Steam Skies project - what it does, the problem it solves, and key features]",
+  description: "Steam skies is a create aeronautics themed Minecraft server and modpack. It features a custom world, unique gameplay mechanics, and a community-driven experience.",
   status: "active",
   category: "minecraft",
-  year: 2022,
+  year: 2026,
   featured: true,
+  uptimeMonitorId: 2, // Replace with the actual uptime monitor ID if available
   technologies: ["Java", "Minecraft", "Plugins", "Server Administration"],
   tags: ["minecraft", "gaming", "community"],
   links: {
-    website: "https://steam-skies.com",
+    website: "https://modrinth.com/server/steam-skies",
   },
   images: {
     thumbnail: "/images/projects/steam-skies/thumbnail.png",
@@ -21,14 +22,14 @@ const project: Project = {
   },
   milestones: [
     {
-      date: "2022-06",
+      date: "2026-05",
       title: "Server launch",
-      description: "[PLACEHOLDER: Describe initial launch]",
+      description: "Launched the Steam Skies Minecraft server with a custom modpack and world.",
     },
     {
-      date: "2023-01",
+      date: "2026-06",
       title: "Major update",
-      description: "[PLACEHOLDER: Describe significant update]",
+      description: "Released a major update with new features and improvements.",
     },
   ],
   statistics: {

@@ -71,11 +71,11 @@ export function calculateDefaultPosition(
   index: number,
   total: number
 ): [number, number, number] {
-  // Distribute projects in a spiral pattern
+  // Distribute projects in a tighter spiral pattern so the world feels denser.
   const angle = (index / total) * Math.PI * 2;
-  const radius = 14 + (index % 3) * 4;
-  const y = Math.floor(index / 3) * 4 - 4;
-  
+  const radius = 5 + (index % 3) * 2.2;
+  const y = Math.floor(index / 3) * 2.4 - 2.4;
+
   return [
     Math.cos(angle) * radius,
     y,
@@ -86,7 +86,7 @@ export function calculateDefaultPosition(
 export function getProjectPosition(project: Project, index: number, total: number): [number, number, number] {
   if (project.world?.position && project.world.position.length === 3) {
     const [x, y, z] = project.world.position;
-    const authoredPositionScale = 6;
+    const authoredPositionScale = 3.5;
     return [x * authoredPositionScale, y * authoredPositionScale, z * authoredPositionScale];
   }
   return calculateDefaultPosition(index, total);

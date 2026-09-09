@@ -20,6 +20,7 @@ export type Project = {
   featured?: boolean;
   technologies: string[];
   tags: string[];
+  uptimeMonitorId?: number;
   links?: {
     github?: string;
     demo?: string;
@@ -91,6 +92,8 @@ export type LiveService = {
   name: string;
   status: LiveServiceStatus;
   url?: string;
+  projectSlug?: string;
+  uptime?: number;
   lastChecked?: string;
   description?: string;
 };

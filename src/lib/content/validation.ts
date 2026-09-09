@@ -46,6 +46,7 @@ export const projectSchema = z.object({
   featured: z.boolean().optional(),
   technologies: z.array(z.string()).min(1),
   tags: z.array(z.string()).default([]),
+  uptimeMonitorId: z.number().int().positive().optional(),
   links: projectLinksSchema,
   images: projectImagesSchema,
   milestones: z.array(milestoneSchema).optional(),
@@ -89,6 +90,8 @@ export const liveServiceSchema = z.object({
   name: z.string().min(1),
   status: liveServiceStatusSchema,
   url: z.string().url().optional(),
+  projectSlug: z.string().optional(),
+  uptime: z.number().min(0).max(100).optional(),
   lastChecked: z.string().optional(),
   description: z.string().optional(),
 });

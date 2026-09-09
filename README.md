@@ -16,6 +16,23 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Uptime Kuma
+
+The Live Status page can read monitors from a public Uptime Kuma status page. Set these environment variables before starting Next.js:
+
+```env
+UPTIME_KUMA_URL=https://status.example.com
+UPTIME_KUMA_API_KEY=your-server-side-api-key
+```
+
+The API key is the Prometheus API key from Uptime Kuma and is sent only from the server using Basic authentication. Do not expose it as a `NEXT_PUBLIC_` variable. This reads `/metrics`, so a public status-page slug is not required. You can optionally add `UPTIME_KUMA_STATUS_PAGE=public` to use a public status page instead.
+
+To show a monitor on a project page, add its monitor ID to that project's content file:
+
+```ts
+uptimeMonitorId: 123,
+```
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

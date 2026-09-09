@@ -1,12 +1,17 @@
 import Link from "next/link";
 import { Project } from "@/types/content";
-import { ArrowLeft, ExternalLink, Calendar, Tag } from "lucide-react";
+import { getLiveService } from "@/lib/content/registry";
+import { ArrowLeft, ExternalLink, Calendar, Tag, Activity } from "lucide-react";
 
 interface ProjectDetailProps {
   project: Project;
 }
 
-export default function ProjectDetail({ project }: ProjectDetailProps) {
+export default async function ProjectDetail({ project }: ProjectDetailProps) {
+  const liveService = project.uptimeMonitorId
+    ? await getLiveService(String(project.uptimeMonitorId))
+    : undefined;
+
   return (
     <div className="min-h-screen">
       {/* Header */}
@@ -44,12 +49,50 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
             <div className="flex items-center gap-2">
               <span>{project.status}</span>
             </div>
+            {liveService && (
+              <div className="flex items-center gap-2">
+                <span className="capitalize">{liveService.status}</span>
+                {typeof liveService.uptime === "number" && (
+                  <span>{liveService.uptime.toFixed(2)}% uptime</span>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
 
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {liveService && (
+          <section className="mb-10 rounded-lg border border-zinc-700 bg-zinc-900/70 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Activity size={22} className="text-green-400" />
+                <div>
+                  <h2 className="font-semibold text-white">Live uptime</h2>
+                  <p className="text-sm capitalize text-zinc-400">{liveService.status}</p>
+                </div>
+              </div>
+              {typeof liveService.uptime === "number" ? (
+                <div className="text-right">
+                  <div className="text-3xl font-bold text-white">{liveService.uptime.toFixed(2)}%</div>
+                  <div className="text-xs uppercase tracking-wider text-zinc-500">availability</div>
+                </div>
+              ) : (
+                <span className="text-sm text-zinc-400">Uptime unavailable</span>
+              )}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-4 text-sm">
+              <Link href="/live" className="text-zinc-300 hover:text-white">All live services →</Link>
+              {liveService.url && (
+                <a href={liveService.url} target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-white">
+                  Open service →
+                </a>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* Actions */}
         <div className="flex flex-wrap gap-4 mb-12">
           {project.links?.demo && (
