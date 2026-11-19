@@ -1,8 +1,10 @@
-import { Project, Experiment, Achievement, Technology, LiveService } from "@/types/content";
-import { projectSchema } from "./validation";
+import { Project, Experiment, Achievement, BlogPost, Technology, LiveService } from "@/types/content";
+import { getRemoteMarkdownPosts } from "@/lib/blog-source";
+import { blogPostSchema, projectSchema } from "./validation";
 
 // Cache for loaded content
 let projectsCache: Project[] | null = null;
+let blogPostsCache: BlogPost[] | null = null;
 let experimentsCache: Experiment[] | null = null;
 let achievementsCache: Achievement[] | null = null;
 let liveServicesCache: LiveService[] | null = null;
@@ -11,12 +13,12 @@ let liveServicesCache: LiveService[] | null = null;
 import precisiweatherProject from "../../content/projects/precisiweather/project";
 import studentsplitterProject from "../../content/projects/studentsplitter/project";
 import steamskiesProject from "../../content/projects/steam-skies/project";
-import challengeSystemProject from "../../content/projects/challenge-system/project";
 import homelabProject from "../../content/projects/homelab/project";
-import localaiProject from "../../content/projects/local-ai/project";
+import helloWorldPost from "../../content/blog/hello-world/post";
 
 // Type for project imports
 type ProjectImport = { default: Project } | Project;
+type BlogPostImport = { default: BlogPost } | BlogPost;
 
 // All project imports - NOTE: When adding new projects, add them here
 // TODO: Eventually replace with dynamic import system
@@ -24,9 +26,11 @@ const projectImports: ProjectImport[] = [
   precisiweatherProject,
   studentsplitterProject,
   steamskiesProject,
-  challengeSystemProject,
   homelabProject,
-  localaiProject,
+];
+
+const blogPostImports: BlogPostImport[] = [
+  helloWorldPost,
 ];
 
 // Helper to validate and parse project
@@ -42,9 +46,19 @@ function validateProject(data: unknown): Project {
 // Clear cache (useful for development or content updates)
 export function clearContentCache(): void {
   projectsCache = null;
+  blogPostsCache = null;
   experimentsCache = null;
   achievementsCache = null;
   liveServicesCache = null;
+}
+
+function validateBlogPost(data: unknown): BlogPost {
+  try {
+    return blogPostSchema.parse(data);
+  } catch (error) {
+    console.error("Invalid blog post data:", error);
+    throw new Error(`Blog post validation failed: ${error instanceof Error ? error.message : "Unknown error"}`);
+  }
 }
 
 // Projects
@@ -87,6 +101,47 @@ export async function getProjectsByCategory(category: string): Promise<Project[]
 export async function getProjectsByStatus(status: string): Promise<Project[]> {
   const projects = await getProjects();
   return projects.filter(p => p.status === status);
+}
+
+// Blog Posts
+export async function getPosts(): Promise<BlogPost[]> {
+  if (blogPostsCache && process.env.NODE_ENV !== "development") {
+    return blogPostsCache;
+  }
+
+  const posts: BlogPost[] = [];
+
+  for (const postImport of blogPostImports) {
+    try {
+      const postData = "default" in postImport ? postImport.default : postImport;
+      const post = validateBlogPost(postData);
+      posts.push(post);
+    } catch (error) {
+      console.error("Failed to load blog post:", error);
+    }
+  }
+
+  const remotePosts = await getRemoteMarkdownPosts();
+
+  for (const remotePost of remotePosts) {
+    posts.push(remotePost);
+  }
+
+  const uniquePosts = new Map<string, BlogPost>();
+  for (const post of posts) {
+    uniquePosts.set(post.slug, post);
+  }
+
+  blogPostsCache = [...uniquePosts.values()].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
+
+  return blogPostsCache;
+}
+
+export async function getPost(slug: string): Promise<BlogPost | undefined> {
+  const posts = await getPosts();
+  return posts.find((post) => post.slug === slug);
 }
 
 // Experiments

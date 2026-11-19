@@ -1,37 +1,24 @@
 import Link from "next/link";
 import siteConfig from "@/content/site";
 
+/** Status bar along the bottom of the desktop window. */
 export default function Footer() {
+  const cell = "px-2 py-0.5 shadow-[inset_1px_1px_#808080,inset_-1px_-1px_#fff]";
   return (
-    <footer className="border-t border-zinc-800 bg-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-sm text-zinc-400">
-            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
-          </div>
-          
-          <div className="flex items-center gap-6 text-sm text-zinc-400">
-            {siteConfig.author.github && (
-              <Link
-                href={siteConfig.author.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                GitHub
-              </Link>
-            )}
-            {siteConfig.author.email && (
-              <Link
-                href={`mailto:${siteConfig.author.email}`}
-                className="hover:text-white transition-colors"
-              >
-                Contact
-              </Link>
-            )}
-          </div>
-        </div>
-      </div>
+    <footer className="mt-6 flex flex-wrap gap-1 border-t border-[#808080] bg-[#c0c0c0] p-1 text-xs text-black">
+      <span className={`${cell} flex-1`}>
+        © {new Date().getFullYear()} {siteConfig.name} — self-hosted, best viewed in any browser
+      </span>
+      {siteConfig.author.github && (
+        <Link href={siteConfig.author.github} target="_blank" rel="noopener noreferrer" className={`${cell} hover:underline`}>
+          GitHub
+        </Link>
+      )}
+      {siteConfig.author.email && (
+        <Link href={`mailto:${siteConfig.author.email}`} className={`${cell} hover:underline`}>
+          Contact
+        </Link>
+      )}
     </footer>
   );
 }

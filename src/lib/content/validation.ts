@@ -73,6 +73,20 @@ export const experimentSchema = z.object({
   milestones: z.array(milestoneSchema).optional(),
 });
 
+export const blogPostSchema = z.object({
+  id: z.string().min(1),
+  slug: z.string().min(1),
+  title: z.string().min(1),
+  excerpt: z.string().min(1),
+  content: z.string().min(1),
+  publishedAt: z.string().min(1),
+  updatedAt: z.string().optional(),
+  category: z.string().optional(),
+  tags: z.array(z.string()).default([]),
+  author: z.string().optional(),
+  image: z.string().optional(),
+});
+
 export const achievementSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),

@@ -3,12 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3000",
+    "dev:blog": "node scripts/blog-source-server.mjs",
+    "dev:all": "npx concurrently -k \"npm run dev:blog\" \"npm run dev\"",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --port 3000",
     "lint": "eslint",
     "new:project": "tsx scripts/new-project.ts",
-    "new:experiment": "tsx scripts/new-experiment.ts"
+    "new:blog": "tsx scripts/new-blog.ts",
+    "blog:source": "node scripts/blog-source-server.mjs",
+    "new:experiment": "tsx scripts/new-experiment.ts",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",
@@ -16,9 +21,11 @@
     "clsx": "^2.1.1",
     "framer-motion": "^13.1.1",
     "lucide-react": "^1.33.0",
+    "marked": "^18.0.13",
     "next": "16.3.2",
     "react": "19.2.8",
     "react-dom": "19.2.8",
+    "stripe": "^22.6.2",
     "tailwind-merge": "^3.6.0",
     "three": "^0.185.1",
     "zod": "^4.4.3"

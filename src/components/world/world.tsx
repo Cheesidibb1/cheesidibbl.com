@@ -40,7 +40,7 @@ export default function World() {
           {/* Fallback button */}
           <button
             onClick={() => setUse2DMode(true)}
-            className="absolute top-4 right-4 bg-black/50 hover:bg-black/70 backdrop-blur-sm px-4 py-2 rounded text-white text-sm border border-zinc-700 transition-colors"
+            className="absolute top-4 right-4 bg-black/50 hover:bg-black/70 backdrop-blur-sm px-4 py-2 rounded text-white w95-keep text-sm border border-zinc-700 transition-colors"
           >
             Switch to 2D
           </button>
@@ -63,7 +63,7 @@ function World2D({ projects, onSwitchTo3D }: { projects: Project[]; onSwitchTo3D
           <p className="text-zinc-400 mb-4">Explore a digital world containing everything I have built.</p>
           <button
             onClick={onSwitchTo3D}
-            className="bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded text-white text-sm border border-zinc-700 transition-colors"
+            className="bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded text-white w95-keep text-sm border border-zinc-700 transition-colors"
           >
             Try 3D Mode
           </button>
@@ -91,7 +91,7 @@ function World2D({ projects, onSwitchTo3D }: { projects: Project[]; onSwitchTo3D
             <div className="flex items-start gap-3">
               <div className="w-2 h-2 bg-green-500 rounded-full mt-2 animate-pulse"></div>
               <div className="flex-1">
-                <h3 className="text-xl font-bold text-white mb-2">{hoveredProject.title}</h3>
+                <h3 className="text-xl font-bold text-white w95-keep mb-2">{hoveredProject.title}</h3>
                 <p className="text-sm text-zinc-400 mb-4 leading-relaxed">{hoveredProject.shortDescription}</p>
                 <div className="flex items-center gap-2 text-xs text-zinc-500 mb-3">
                   <span className="bg-zinc-800/80 px-3 py-1.5 rounded-full border border-zinc-700">{hoveredProject.category}</span>

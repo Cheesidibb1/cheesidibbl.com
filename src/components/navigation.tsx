@@ -1,61 +1,89 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import siteConfig from "@/content/site";
-import { cn } from "@/lib/utils";
+import Clock from "@/components/win95/clock";
 
+/** Win95 taskbar: Start menu, one button per route, and a clock tray. */
 export default function Navigation() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const barRef = useRef<HTMLElement>(null);
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (barRef.current && !barRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-zinc-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center">
-            <span className="text-xl font-bold text-white">{siteConfig.name}</span>
-          </Link>
-
-          <div className="hidden md:flex items-center space-x-1">
-            {siteConfig.navigation.map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "px-3 py-2 rounded-md text-sm font-medium transition-colors",
-                    isActive
-                      ? "text-white bg-zinc-800"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-800/50"
-                  )}
-                  title={item.description}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+    <nav ref={barRef} className="w95-taskbar" aria-label="Main">
+      {open && (
+        <div className="w95-start-menu" role="menu">
+          <div className="w95-start-side" aria-hidden="true">
+            <span>
+              {siteConfig.name}
+              <b className="font-normal text-white">95</b>
+            </span>
           </div>
-
-          {/* Mobile menu button - simplified for now */}
-          <div className="md:hidden">
-            <button className="text-zinc-400 hover:text-white">
-              <svg
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
+          <div className="flex-1">
+            {siteConfig.navigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                role="menuitem"
+                className="w95-menu-item"
+                onClick={() => setOpen(false)}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-            </button>
+                <span aria-hidden="true">{isActive(item.href) ? "▶" : "▪"}</span>
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
+      )}
+
+      <button
+        type="button"
+        className="w95-btn min-w-0 px-2 font-bold"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span aria-hidden="true">⊞</span> Start
+      </button>
+
+      <span className="mx-1 h-6 w-[2px] bg-[#808080] shadow-[1px_0_#fff]" aria-hidden="true" />
+
+      <div className="hidden min-w-0 flex-1 gap-1 overflow-x-auto md:flex">
+        {siteConfig.navigation.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            title={item.description}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            aria-pressed={isActive(item.href)}
+            className="w95-btn min-w-[96px] max-w-[160px] justify-start truncate px-2"
+          >
+            {item.label}
+          </Link>
+        ))}
+      </div>
+
+      <div className="ml-auto flex h-full items-center bg-[#c0c0c0] px-3 text-xs shadow-[inset_1px_1px_#808080,inset_-1px_-1px_#fff]">
+        <Clock />
       </div>
     </nav>
   );

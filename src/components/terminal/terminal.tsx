@@ -103,7 +103,7 @@ export default function Terminal() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-green-500 font-mono p-4 sm:p-8">
+    <div className="min-h-[70vh] bg-black text-green-500 font-mono p-4 sm:p-8">
       <div className="max-w-4xl mx-auto">
         <div className="mb-4 flex items-center justify-between">
           <h1 className="text-xl font-bold">TERMINAL</h1>

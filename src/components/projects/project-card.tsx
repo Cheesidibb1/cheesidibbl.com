@@ -24,7 +24,7 @@ export default function ProjectCard({ project, liveService }: ProjectCardProps) 
           router.push(`/projects/${project.slug}`);
         }
       }}
-      className="group border border-zinc-800 rounded-lg p-6 hover:border-zinc-600 transition-all hover:bg-zinc-900/50 cursor-pointer"
+      className="group w95-window cursor-pointer p-5 hover:bg-[#d4d0c8]"
     >
       <div className="flex items-start justify-between mb-4">
         <div>

@@ -29,14 +29,19 @@ const siteConfig = siteSchema.parse({
   },
   navigation: [
     {
-      label: "World",
+      label: "About",
       href: "/",
-      description: "Explore the interactive project universe",
+      description: "Learn about Cheesidibbl and the projects behind the work",
     },
     {
       label: "Projects",
       href: "/projects",
       description: "View all projects",
+    },
+    {
+      label: "Blog",
+      href: "/blog",
+      description: "Read articles and notes from the build log",
     },
     {
       label: "Experiments",
@@ -48,11 +53,7 @@ const siteConfig = siteSchema.parse({
       href: "/timeline",
       description: "Project history over time",
     },
-    {
-      label: "Terminal",
-      href: "/terminal",
-      description: "Access the system terminal",
-    },
+    
     {
       label: "Live",
       href: "/live",

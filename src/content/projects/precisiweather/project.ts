@@ -8,13 +8,12 @@ const project: Project = {
   description: "[PLACEHOLDER: Describe the Precisiweather project - what it does, the problem it solves, and key features]",
   status: "active",
   category: "weather",
-  year: 2024,
+  year: 2025,
   featured: true,
   technologies: ["TypeScript", "Python", "Machine Learning", "Weather APIs"],
   tags: ["weather", "prediction", "data-science"],
   links: {
-    github: "https://github.com/yourusername/precisiweather",
-    demo: "https://precisiweather.com",
+    github: "https://github.com/cheesidibb1/precisiweather",
   },
   images: {
     thumbnail: "/images/projects/precisiweather/thumbnail.png",
@@ -22,20 +21,16 @@ const project: Project = {
   },
   milestones: [
     {
-      date: "2024-01",
+      date: "2025-08",
       title: "Project inception",
-      description: "[PLACEHOLDER: Describe initial development]",
+      description: "I started the Precisiweather project to create a more accurate weather prediction system using machine learning and data analysis.",
     },
     {
-      date: "2024-06",
+      date: "2026-09",
       title: "First public release",
-      description: "[PLACEHOLDER: Describe launch details]",
+      description: "I launched the first public version of Precisiweather, making it available to users for weather prediction and analysis.",
     },
   ],
-  statistics: {
-    predictions: "[PLACEHOLDER: number]",
-    accuracy: "[PLACEHOLDER: percentage]",
-  },
   world: {
     enabled: true,
     position: [0, 2, 0] as number[],

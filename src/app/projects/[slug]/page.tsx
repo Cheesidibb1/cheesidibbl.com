@@ -33,7 +33,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
 
   return (
-    <div className="min-h-screen bg-black text-white pt-20">
+    <div className="text-white pt-4">
       <Suspense fallback={<div>Loading project...</div>}>
         <ProjectContent slug={slug} />
       </Suspense>

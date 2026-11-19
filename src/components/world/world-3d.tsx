@@ -113,7 +113,7 @@ export default function World3D({ projects, onProjectClick }: World3DProps) {
           <div className="flex items-start gap-3">
             <div className="w-2 h-2 bg-green-500 rounded-full mt-2 animate-pulse"></div>
             <div className="flex-1">
-              <h3 className="text-xl font-bold text-white mb-2">{focusedProject.title}</h3>
+              <h3 className="text-xl font-bold text-white w95-keep mb-2">{focusedProject.title}</h3>
               <p className="text-sm text-zinc-400 mb-4 leading-relaxed">{focusedProject.shortDescription}</p>
               <div className="flex items-center gap-2 text-xs text-zinc-500 mb-3">
                 <span className="bg-zinc-800/80 px-3 py-1.5 rounded-full border border-zinc-700">{focusedProject.category}</span>

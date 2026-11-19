@@ -4,31 +4,25 @@ const project: Project = {
   id: "studentsplitter",
   slug: "studentsplitter",
   title: "StudentSplitter",
-  shortDescription: "Collaborative project management tool for students",
+  shortDescription: "Student grouping and splitting tool for teachers and educators",
   description: "[PLACEHOLDER: Describe the StudentSplitter project - what it does, the problem it solves, and key features]",
   status: "completed",
   category: "software",
-  year: 2023,
+  year: 2026,
   featured: true,
   technologies: ["React", "Node.js", "PostgreSQL", "Socket.io"],
   tags: ["productivity", "collaboration", "education"],
   links: {
-    github: "https://github.com/yourusername/studentsplitter",
-    demo: "https://studentsplitter.com",
+    github: "https://github.com/cheesidibb1/student-splitter",
   },
   images: {
     thumbnail: "/images/projects/studentsplitter/thumbnail.png",
   },
   milestones: [
     {
-      date: "2023-03",
-      title: "MVP development",
-      description: "[PLACEHOLDER: Describe initial version]",
-    },
-    {
-      date: "2023-08",
+      date: "2026-09",
       title: "Launch",
-      description: "[PLACEHOLDER: Describe public release]",
+      description: "I made it in one night and launched it to the public.",
     },
   ],
   world: {
