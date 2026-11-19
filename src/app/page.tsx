@@ -38,8 +38,8 @@ export default function Home() {
             <Link href="/projects" className="w95-btn w95-btn--default">
               View projects
             </Link>
-            <Link href="/terminal" className="w95-btn">
-              Open terminal
+            <Link href="/blog" className="w95-btn">
+              Read the blog
             </Link>
           </div>
         </div>

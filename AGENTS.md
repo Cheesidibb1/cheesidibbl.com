@@ -144,7 +144,6 @@ src/
 │   ├── ui/          # Base UI components
 │   ├── projects/    # Project-specific components
 │   ├── world/       # 3D world components
-│   ├── terminal/    # Terminal components
 │   └── demos/       # Interactive demo components
 ├── content/         # Content files (version controlled)
 │   ├── projects/    # Project configurations
@@ -155,7 +154,6 @@ src/
 │   ├── content/     # Content registry and validation
 │   ├── animations/  # Animation utilities
 │   ├── world/       # 3D world utilities
-│   ├── terminal/    # Terminal utilities
 │   └── utils/       # General utilities
 ├── types/           # TypeScript type definitions
 └── styles/          # Global styles

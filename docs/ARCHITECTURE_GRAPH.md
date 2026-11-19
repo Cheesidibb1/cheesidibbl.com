@@ -19,7 +19,6 @@ flowchart TD
     types["types/content.ts"]
     blogsrc["blog-source.ts"]
     markdown["markdown.ts"]
-    terminalcmds["terminal/commands.ts"]
     visual["world/visual-types.ts"]
     utils["utils.ts"]
   end
@@ -32,7 +31,6 @@ flowchart TD
     exp["/experiments"]
     timeline["/timeline"]
     live["/live"]
-    term["/terminal"]
     store["/store/*"]
     api["/api/checkout"]
   end
@@ -43,7 +41,6 @@ flowchart TD
     y2k["win95/* (desktop-window, window-frame, clock, rotating-text)"]
     pcard["projects/*"]
     world["world/*"]
-    terminal["terminal/terminal"]
   end
 
   projects --> registry
@@ -62,7 +59,6 @@ flowchart TD
   exp --> registry
   timeline --> registry
   live --> registry
-  term --> terminal --> terminalcmds --> registry
   world --> visual
   world --> registry
   store --> api

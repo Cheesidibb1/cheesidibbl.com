@@ -23,7 +23,6 @@ The entire application is driven by content files in `src/content/`. Adding a ne
 All systems are designed to be extended through configuration:
 - World visual types are registered, not hard-coded
 - Demo components are dynamically loaded
-- Terminal commands are registered
 - Achievements are data-driven
 
 ## Directory Structure
@@ -37,14 +36,12 @@ src/
 │   │   └── [slug]/        # Dynamic project pages
 │   ├── experiments/       # Experiment pages
 │   ├── timeline/          # Timeline view
-│   ├── terminal/          # Terminal interface
 │   ├── live/              # Live dashboard
 │   └── api/               # API routes (future)
 ├── components/            # React components
 │   ├── ui/               # Reusable UI components
 │   ├── projects/         # Project-specific components
 │   ├── world/            # 3D world components
-│   ├── terminal/         # Terminal components
 │   ├── timeline/         # Timeline components
 │   ├── live/             # Live dashboard components
 │   └── demos/            # Interactive demo components
@@ -57,7 +54,6 @@ src/
 │   ├── content/          # Content registry and validation
 │   ├── animations/       # Animation utilities
 │   ├── world/            # 3D world utilities
-│   ├── terminal/         # Terminal utilities
 │   └── utils/            # General utilities
 ├── types/                # TypeScript type definitions
 │   └── content.ts        # Content types
@@ -141,24 +137,6 @@ The system respects `prefers-reduced-motion`:
 - Reduces movement when enabled
 - Preserves usability
 - Uses opacity/state changes where appropriate
-
-## Terminal System
-
-### Architecture
-
-The terminal is a simulated interface (not a real shell):
-
-- **Command Registry**: Commands are registered, not hard-coded
-- **Command Parser**: Parses and validates input
-- **Response System**: Generates responses
-- **History**: Command history tracking
-
-### Commands
-
-Commands are registered in the terminal registry:
-- Standard commands: help, about, projects, etc.
-- Fun commands: matrix, 42, secret, etc.
-- Extensible: New commands can be added easily
 
 ## Demo System
 
@@ -338,7 +316,6 @@ The system provides multiple extension points:
 
 1. **Visual Types**: Add new 3D visual styles
 2. **Demo Components**: Add interactive demos
-3. **Terminal Commands**: Add new commands
 4. **Achievements**: Add new achievements
 5. **Easter Eggs**: Add new hidden features
 6. **Live Adapters**: Add new service monitors
