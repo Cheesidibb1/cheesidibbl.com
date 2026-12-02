@@ -6,10 +6,10 @@ const project: Project = {
   title: "Steam Skies",
   shortDescription: "Minecraft server and custom modpack",
   description: "Steam skies is a create aeronautics themed Minecraft server and modpack. It features a custom world, unique gameplay mechanics, and a community-driven experience.",
-  status: "active",
+  status: "abandoned",
   category: "minecraft",
   year: 2026,
-  featured: true,
+  featured: false,
   uptimeMonitorId: 2, // Replace with the actual uptime monitor ID if available
   technologies: ["Java", "Minecraft", "Plugins", "Server Administration"],
   tags: ["minecraft", "gaming", "community"],

@@ -24,7 +24,7 @@ const siteConfig = siteSchema.parse({
   url: "https://cheesidibbl.com",
   author: {
     name: "Cheesidibbl",
-    email: "hello@cheesidibbl.com",
+    email: "contact@cheesidibbl.com",
     github: "https://github.com/cheesidibb1",
   },
   navigation: [
@@ -42,6 +42,11 @@ const siteConfig = siteSchema.parse({
       label: "Blog",
       href: "/blog",
       description: "Read articles and notes from the build log",
+    },
+    {
+      label: "Shop",
+      href: "/shop",
+      description: "Physical products, shipped to your door",
     },
     {
       label: "Experiments",

@@ -15,6 +15,10 @@ import studentsplitterProject from "../../content/projects/studentsplitter/proje
 import steamskiesProject from "../../content/projects/steam-skies/project";
 import homelabProject from "../../content/projects/homelab/project";
 import helloWorldPost from "../../content/blog/hello-world/post";
+import createrfProject from "../../content/projects/create-rf/project";
+import gingerbreadProject from "../../content/projects/gingerbread/project";
+import circuitcraftProject from "../../content/projects/circuitcraft/project";
+import coolerProject from "../../content/projects/cooler/project";
 
 // Type for project imports
 type ProjectImport = { default: Project } | Project;
@@ -27,6 +31,10 @@ const projectImports: ProjectImport[] = [
   studentsplitterProject,
   steamskiesProject,
   homelabProject,
+  createrfProject,
+  gingerbreadProject,
+  circuitcraftProject,
+  coolerProject,
 ];
 
 const blogPostImports: BlogPostImport[] = [

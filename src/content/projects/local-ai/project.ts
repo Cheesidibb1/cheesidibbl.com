@@ -5,32 +5,13 @@ const project: Project = {
   slug: "local-ai",
   title: "Local AI Experiments",
   shortDescription: "Local LLM experiments and custom AI tools",
-  description: "[PLACEHOLDER: Describe the Local AI Experiments project - what it does, the problem it solves, and key features]",
+  description: "Me experimenting with local LLMs and Ai tools such as ollama. This project caused my computer to get stuck in an infinite BSOD loop, so I had to reinstall from a backup and ended up updating my bios.",
   status: "experimental",
   category: "ai",
   year: 2024,
   featured: false,
   technologies: ["Python", "Ollama", "LangChain", "Transformers"],
   tags: ["ai", "llm", "local-inference", "experiments"],
-  links: {
-    github: "https://github.com/yourusername/local-ai",
-  },
-  images: {
-    thumbnail: "/images/projects/local-ai/thumbnail.png",
-  },
-  milestones: [
-    {
-      date: "2024-03",
-      title: "First experiments",
-      description: "[PLACEHOLDER: Describe initial experiments]",
-    },
-  ],
-  world: {
-    enabled: true,
-    position: [0, 1, -2] as number[],
-    scale: 0.8,
-    visualType: "terminal",
-  },
 };
 
 export default project;

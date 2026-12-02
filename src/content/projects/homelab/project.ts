@@ -9,13 +9,9 @@ const project: Project = {
   status: "active",
   category: "homelab",
   year: 2026,
-  featured: true,
+  featured: false,
   technologies: ["Docker", "Kubernetes", "Linux", "Networking", "Proxmox"],
   tags: ["infrastructure", "networking", "devops"],
-  images: {
-    thumbnail: "/images/projects/homelab/thumbnail.png",
-    gallery: ["/images/projects/homelab/rack1.png", "/images/projects/homelab/network.png"],
-  },
   milestones: [
     {
       date: "2026-07",
@@ -35,7 +31,7 @@ const project: Project = {
   ],
   statistics: {
     servers: "1",
-    services: "6",
+    services: "Many",
   },
   world: {
     enabled: true,

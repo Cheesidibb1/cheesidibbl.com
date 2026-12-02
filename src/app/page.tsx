@@ -6,14 +6,14 @@ const strengths = [
   "Product design and prototype thinking",
   "Full-stack experimentation with motion, systems, and interfaces",
   "Building practical tools that feel polished",
+  "PCB design on the whim"
 ];
 
 const interests = [
-  "AI workflows",
-  "Creative tooling",
+  "AI tools",
+  "PCB Design",
   "Interactive systems",
-  "Rapid prototyping",
-  "Developer experience",
+  "Rapid prototyping"
 ];
 
 export default function Home() {

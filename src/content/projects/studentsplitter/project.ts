@@ -5,11 +5,11 @@ const project: Project = {
   slug: "studentsplitter",
   title: "StudentSplitter",
   shortDescription: "Student grouping and splitting tool for teachers and educators",
-  description: "[PLACEHOLDER: Describe the StudentSplitter project - what it does, the problem it solves, and key features]",
+  description: "Its very simple",
   status: "completed",
   category: "software",
   year: 2026,
-  featured: true,
+  featured: false,
   technologies: ["React", "Node.js", "PostgreSQL", "Socket.io"],
   tags: ["productivity", "collaboration", "education"],
   links: {
