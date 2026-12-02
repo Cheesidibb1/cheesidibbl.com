@@ -7,7 +7,6 @@ let projectsCache: Project[] | null = null;
 let blogPostsCache: BlogPost[] | null = null;
 let experimentsCache: Experiment[] | null = null;
 let achievementsCache: Achievement[] | null = null;
-let liveServicesCache: LiveService[] | null = null;
 
 // Import all project files directly
 import precisiweatherProject from "../../content/projects/precisiweather/project";
@@ -57,7 +56,6 @@ export function clearContentCache(): void {
   blogPostsCache = null;
   experimentsCache = null;
   achievementsCache = null;
-  liveServicesCache = null;
 }
 
 function validateBlogPost(data: unknown): BlogPost {
@@ -223,43 +221,26 @@ export async function getTechnologies(): Promise<Technology[]> {
 }
 
 // Live Services
+// Every project with an `uptimeMonitorId` is listed automatically. Live data from
+// Uptime Kuma (when configured) is layered on top; projects Kuma did not report
+// are still shown with an "unknown" status.
 export async function getLiveServices(): Promise<LiveService[]> {
-  if (liveServicesCache && !isUptimeKumaConfigured()) {
-    return liveServicesCache;
-  }
+  const kumaServices = isUptimeKumaConfigured() ? (await getUptimeKumaServices()) ?? [] : [];
+  const reportedIds = new Set(kumaServices.map(service => service.id));
+  const projects = await getProjects();
 
-  if (isUptimeKumaConfigured()) {
-    const services = await getUptimeKumaServices();
-    if (services) {
-      return services;
-    }
-  }
+  const projectServices: LiveService[] = projects
+    .filter(project => project.uptimeMonitorId && !reportedIds.has(String(project.uptimeMonitorId)))
+    .map(project => ({
+      id: String(project.uptimeMonitorId),
+      name: project.title,
+      status: "unknown" as const,
+      projectSlug: project.slug,
+      url: project.links?.website,
+      description: project.shortDescription,
+    }));
 
-  const mockServices: LiveService[] = [
-    {
-      id: "precisiweather",
-      name: "Precisiweather",
-      status: "online",
-      url: "https://precisiweather.com",
-      lastChecked: new Date().toISOString(),
-      description: "Weather prediction system",
-    },
-    {
-      id: "steam-skies",
-      name: "Steam Skies",
-      status: "unknown",
-      description: "Minecraft server",
-    },
-    {
-      id: "market-ai",
-      name: "Market AI",
-      status: "offline",
-      description: "Market analysis system",
-    },
-  ];
-
-  liveServicesCache = mockServices;
-  return liveServicesCache;
+  return [...kumaServices, ...projectServices];
 }
 
 type UptimeKumaMonitor = {
