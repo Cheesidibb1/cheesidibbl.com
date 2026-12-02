@@ -12,7 +12,7 @@ const project: Project = {
   featured: false,
   technologies: ["Vite", "TypeScript", "Node.js"],
   tags: [],
-  uptimeMonitorId: 5,
+  uptimeMonitorId: 6,
   links: {
     github: "https://github.com/Cheesidibb1/gingerbread-maker",
     demo: "https://gingerbread.cheesidibbl.com",
